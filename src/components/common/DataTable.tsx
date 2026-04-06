@@ -1,4 +1,4 @@
-import { ArrowDownUp } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { EmptyState } from "@/components/common/EmptyState";
@@ -39,16 +39,17 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200">
+    <div className="overflow-hidden rounded-2xl border border-slate-200/80" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
       <div className="overflow-x-auto">
         <table className="min-w-full border-separate border-spacing-0">
-          <thead className="sticky top-0 z-10 bg-slate-50">
-            <tr>
+          {/* Head */}
+          <thead>
+            <tr style={{ background: "linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)" }}>
               {columns.map((column) => (
                 <th
                   key={column.id}
                   className={cn(
-                    "border-b border-slate-200 px-4 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400",
+                    "border-b border-slate-200 px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 first:pl-5 last:pr-5",
                     column.headerClassName,
                   )}
                 >
@@ -56,18 +57,18 @@ export function DataTable<T>({
                     <button
                       type="button"
                       onClick={() => onSort?.(column.id)}
-                      className="inline-flex items-center gap-2"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-slate-800"
                     >
                       {column.header}
-                      <ArrowDownUp
-                        size={14}
-                        className={cn(
-                          sortKey === column.id && "text-slate-700",
-                          sortKey === column.id &&
-                            sortDirection === "desc" &&
-                            "rotate-180",
-                        )}
-                      />
+                      {sortKey === column.id ? (
+                        sortDirection === "asc" ? (
+                          <ArrowUp size={11} className="text-sky-500" />
+                        ) : (
+                          <ArrowDown size={11} className="text-sky-500" />
+                        )
+                      ) : (
+                        <ArrowUpDown size={11} className="text-slate-300" />
+                      )}
                     </button>
                   ) : (
                     column.header
@@ -76,14 +77,20 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="bg-white">
-            {data.map((row) => (
-              <tr key={rowKey(row)} className="transition hover:bg-slate-50">
+
+          {/* Body */}
+          <tbody className="bg-white divide-y divide-slate-100">
+            {data.map((row, rowIdx) => (
+              <tr
+                key={rowKey(row)}
+                className="group transition-colors duration-150 hover:bg-sky-50/40"
+                style={rowIdx % 2 === 0 ? {} : { background: "rgba(248,250,252,0.6)" }}
+              >
                 {columns.map((column) => (
                   <td
                     key={column.id}
                     className={cn(
-                      "border-b border-slate-100 px-4 py-4 align-top text-sm text-slate-600 last:border-b-0",
+                      "px-4 py-3.5 align-middle text-[12.5px] text-slate-600 first:pl-5 last:pr-5",
                       column.cellClassName,
                     )}
                   >

@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { AuthLayout } from "@/layouts/AuthLayout";
-import { MainLayout } from "@/layouts/MainLayout";
+import { MainLayout } from "@/layouts/NonAuthLayout";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { InvoicesBillingPage } from "@/pages/InvoicesBillingPage";
 import { LoginPage } from "@/pages/LoginPage";

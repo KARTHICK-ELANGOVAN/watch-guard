@@ -1,10 +1,33 @@
 :root {
-  --portal-bg: #eff3f8;
-  --portal-sidebar: #1e2d50;
+  /* Brand */
+  --portal-bg: #eef2f8;
+  --portal-sidebar: #0f1c35;
+  --portal-sidebar-mid: #1e2d50;
   --portal-sidebar-strong: #24375f;
   --portal-primary: #d90b0b;
   --portal-primary-hover: #bf0909;
   --portal-accent: #0ea5e9;
   --portal-text: #0f172a;
   --portal-muted: #64748b;
+
+  /* Glow tokens */
+  --glow-red: 0 0 24px rgba(217, 11, 11, 0.4), 0 0 48px rgba(217, 11, 11, 0.18);
+  --glow-sky: 0 0 24px rgba(14, 165, 233, 0.4), 0 0 48px rgba(14, 165, 233, 0.18);
+  --glow-emerald: 0 0 24px rgba(16, 185, 129, 0.4), 0 0 48px rgba(16, 185, 129, 0.18);
+  --glow-card: 0 4px 6px rgba(0,0,0,0.04), 0 20px 48px rgba(15,23,42,0.10);
+
+  /* Gradient tokens */
+  --gradient-sidebar: linear-gradient(175deg, #0f1c35 0%, #192a4e 45%, #1e2d50 100%);
+  --gradient-brand: linear-gradient(135deg, #d90b0b 0%, #ff5c3a 100%);
+  --gradient-sky: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+  --gradient-card-hover: linear-gradient(135deg, rgba(14,165,233,0.06) 0%, transparent 100%);
+
+  /* Glass */
+  --glass-white: rgba(255,255,255,0.80);
+  --glass-dark: rgba(15,28,53,0.85);
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 12px 32px rgba(15,23,42,0.08);
+  --shadow-card-hover: 0 4px 8px rgba(0,0,0,0.06), 0 24px 48px rgba(15,23,42,0.14);
+  --shadow-topbar: 0 1px 0 rgba(0,0,0,0.06), 0 4px 24px rgba(15,23,42,0.06);
 }

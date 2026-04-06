@@ -6,6 +6,9 @@ import {
   Receipt,
   ShoppingCart,
   X,
+  Shield,
+  ChevronRight,
+  Headphones,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,9 +23,6 @@ const navItems = [
   { label: "New Purchase", icon: ShoppingCart, to: routePaths.purchase },
   { label: "Renewals", icon: LayoutGrid, to: routePaths.renewals },
   { label: "Invoices & Billing", icon: Receipt, to: routePaths.billing },
-  // { label: "Usage Reports", icon: BarChart3, to: routePaths.usageReports },
-  // { label: "Support Tickets", icon: Headset, to: routePaths.supportTickets },
-  // { label: "Account Settings", icon: Settings, to: routePaths.accountSettings },
 ];
 
 export function PortalSidebar() {
@@ -31,37 +31,63 @@ export function PortalSidebar() {
 
   return (
     <>
+      {/* Overlay */}
       <div
         className={cn(
-          "fixed inset-0 z-30 bg-slate-950/50 transition md:hidden",
+          "fixed inset-0 z-30 backdrop-blur-sm bg-slate-950/60 transition-all duration-300 md:hidden",
           isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => dispatch(closeSidebar())}
       />
+
+      {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[220px] flex-col bg-[#1e2d50] text-white transition-transform duration-300 md:static md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[236px] flex-col transition-transform duration-300 ease-in-out md:static md:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
+        style={{
+          background: "var(--gradient-sidebar)",
+          borderRight: "1px solid rgba(255,255,255,0.06)",
+          boxShadow: "4px 0 24px rgba(15,23,42,0.12)",
+        }}
       >
-        <div className="flex items-center justify-between border-b border-white/8 px-4 py-4">
-          <div className="flex items-center gap-2">
-            {/* <img src={logoUrl} alt="WatchGuard" className="h-6 w-auto" /> */}
-            <span className="text-sm font-semibold tracking-tight text-white">
-              WatchGuard
-            </span>
+        {/* ── Header ────────────────────────── */}
+        <div
+          className="flex items-center justify-between px-5 py-5"
+          style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+        >
+          <div className="flex items-center gap-2.5">
+            <div
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+              style={{ background: "var(--gradient-brand)" }}
+            >
+              <Shield size={17} className="text-white" />
+            </div>
+            <div>
+              <p className="text-[13px] font-bold tracking-tight text-white leading-none">
+                WatchGuard
+              </p>
+              <p className="mt-0.5 text-[10px] font-medium tracking-widest text-slate-500 uppercase">
+                Partner Portal
+              </p>
+            </div>
           </div>
+
           <Button
             variant="ghost"
             size="icon"
-            className="text-white hover:bg-white/10 md:hidden"
+            className="h-8 w-8 rounded-xl text-slate-400 hover:bg-white/8 hover:text-white md:hidden"
             onClick={() => dispatch(closeSidebar())}
           >
-            <X size={18} />
+            <X size={16} />
           </Button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-4">
+        {/* ── Nav ────────────────────────────── */}
+        <nav className="flex-1 px-3 py-4 space-y-0.5">
+          
+
           {navItems.map(({ icon: Icon, label, to }) => (
             <NavLink
               key={label}
@@ -69,27 +95,87 @@ export function PortalSidebar() {
               onClick={() => dispatch(closeSidebar())}
               className={({ isActive }) =>
                 cn(
-                  "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/8 hover:text-white",
-                  isActive && "bg-rose-600/20 text-rose-400",
+                  "group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-medium text-slate-400 transition-all duration-200 hover:bg-white/6 hover:text-white",
+                  isActive && "bg-rose-600/15 text-white",
                 )
               }
             >
-              <Icon size={16} />
-              <span>{label}</span>
+              {({ isActive }) => (
+                <>
+                  {/* Active left indicator */}
+                  {isActive && (
+                    <span
+                      className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full"
+                      style={{ background: "var(--gradient-brand)" }}
+                    />
+                  )}
+
+                  <span
+                    className={cn(
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition-all duration-200",
+                      isActive
+                        ? "bg-rose-600/20 text-rose-400"
+                        : "bg-white/5 text-slate-500 group-hover:bg-white/10 group-hover:text-slate-300",
+                    )}
+                  >
+                    <Icon size={14} />
+                  </span>
+
+                  <span className="flex-1">{label}</span>
+
+                  {isActive && (
+                    <ChevronRight size={13} className="text-rose-500/60" />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="m-3 rounded-3xl bg-white/7 p-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
-            <CreditCard size={14} />
-            Gold Partner
+        {/* ── Account Manager Card ─────────── */}
+        <div className="m-3">
+          <div
+            className="rounded-2xl p-4"
+            style={{
+              background: "rgba(255,255,255,0.05)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              backdropFilter: "blur(12px)",
+            }}
+          >
+            {/* Partner tier badge */}
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-500/20">
+              <CreditCard size={11} />
+              Gold Partner
+            </div>
+
+            {/* Manager info */}
+            <div className="mt-3 flex items-center gap-2.5">
+              <div
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                style={{ background: "var(--gradient-sky)" }}
+              >
+                S
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-[12px] font-semibold text-white">Sarah Mitchell</p>
+                <p className="text-[11px] text-slate-500">Account Manager</p>
+              </div>
+            </div>
+
+            {/* Contact button */}
+            <button
+              type="button"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2 text-[12px] font-semibold text-sky-400 transition-all duration-200 hover:bg-sky-500/10 hover:text-sky-300"
+            >
+              <Headphones size={13} />
+              Contact Support
+            </button>
           </div>
-          <p className="mt-3 text-sm font-semibold">Account Manager</p>
-          <p className="mt-1 text-sm text-slate-300">Sarah Mitchell</p>
-          <button type="button" className="mt-3 text-sm text-sky-300">
-            Contact
-          </button>
+
+          {/* Version tag */}
+          <p className="mt-2 text-center text-[10px] text-slate-700">
+            Portal v2.4.1 · 2025
+          </p>
         </div>
       </aside>
     </>
